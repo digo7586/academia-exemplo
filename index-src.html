@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORJA Academia — Iracemápolis (site de exemplo)</title>
+<meta name="description" content="FORJA Academia em Iracemápolis: musculação, funcional, bike e lutas. Planos a partir de R$ 89,90/mês. Agende sua aula experimental grátis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0f;--bg2:#101016;--card:#17171f;--line:#26262f;--txt:#f5f5f2;--mut:#a7a7b3;--acc:#c8f31d;--acc2:#9fd40a;--rad:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:clip}
+h1,h2,h3,.big{font-family:Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+::selection{background:var(--acc);color:#10130a}
+
+/* fundo vivo: grade + brilhos que se movem com o scroll */
+.bgfx{position:fixed;inset:-20% 0;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(560px 380px at 85% 8%,rgba(200,243,29,.10),transparent 65%),
+  radial-gradient(700px 500px at 8% 55%,rgba(200,243,29,.06),transparent 65%),
+  radial-gradient(600px 420px at 90% 92%,rgba(120,90,255,.07),transparent 65%);
+ will-change:transform}
+.bggrid{position:fixed;inset:-25% 0;z-index:0;pointer-events:none;opacity:.5;
+ background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+ background-size:56px 56px;
+ -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+ mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+ will-change:transform}
+main{position:relative;z-index:1}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,11,15,.55);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:background .35s,border-color .35s}
+header.scrolled{background:rgba(11,11,15,.88);border-bottom-color:var(--line)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--acc),#7ee787);transform-origin:0 50%;transform:scaleX(0)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;transition:height .35s}
+header.scrolled .nav{height:56px}
+.logo{font-family:Archivo;font-weight:900;font-size:1.5rem;letter-spacing:.02em}
+.logo span{color:var(--acc)}
+.links{display:none;gap:28px;font-size:.92rem;font-weight:600;color:var(--mut)}
+.links a{position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s cubic-bezier(.65,0,.35,1)}
+.links a:hover{color:var(--txt)}
+.links a:hover::after{transform:scaleX(1);transform-origin:0 50%}
+
+/* botões com brilho que atravessa */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#10130a;font-weight:800;padding:14px 26px;border-radius:999px;font-size:.95rem;border:none;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;box-shadow:0 0 0 rgba(200,243,29,0)}
+.btn::before{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn:hover{background:var(--acc2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(200,243,29,.28)}
+.btn:hover::before{left:130%}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:rgba(11,11,15,.35);color:var(--txt);border:1px solid #3a3a46;backdrop-filter:blur(6px)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.btn.sm{padding:10px 18px;font-size:.88rem}
+
+/* HERO parallax em camadas */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:130px 0 56px;overflow:clip;perspective:1200px}
+.hero .ph{position:absolute;inset:-14% 0;will-change:transform}
+.hero .ph img{width:100%;height:100%;object-fit:cover;filter:brightness(.52) saturate(1.05);transform:scale(1.08)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,15,.45),rgba(11,11,15,.1) 38%,rgba(11,11,15,.55) 72%,var(--bg) 98%)}
+.hero .gridfx{position:absolute;inset:-10% -5%;background-image:linear-gradient(rgba(200,243,29,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(200,243,29,.07) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 70% 35%,#000,transparent 72%);mask-image:radial-gradient(ellipse 75% 65% at 70% 35%,#000,transparent 72%);will-change:transform}
+.hero .ghostword{position:absolute;top:9%;left:50%;transform:translateX(-50%);font-family:Archivo;font-weight:900;font-size:clamp(7rem,26vw,21rem);line-height:.85;letter-spacing:.01em;color:transparent;-webkit-text-stroke:1.5px rgba(245,245,242,.20);white-space:nowrap;pointer-events:none;will-change:transform;user-select:none}
+.hero .orb{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;will-change:transform}
+.orb.o1{width:340px;height:340px;right:-90px;top:16%;background:radial-gradient(circle,rgba(200,243,29,.34),transparent 65%)}
+.orb.o2{width:220px;height:220px;left:-70px;bottom:22%;background:radial-gradient(circle,rgba(126,231,135,.26),transparent 65%)}
+.hero .in{position:relative;z-index:3;width:100%;will-change:transform,opacity}
+.tag{display:inline-block;background:var(--acc);color:#10130a;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px;box-shadow:0 8px 26px rgba(200,243,29,.35)}
+.hero h1{font-size:clamp(3rem,12vw,7.4rem);font-weight:900;line-height:.93;text-shadow:0 18px 50px rgba(0,0,0,.55)}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:inline-block;transform:translateY(110%) rotate(2deg);transform-origin:0 100%;animation:rise 1s cubic-bezier(.22,1,.36,1) forwards}
+.hero h1 .line:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .line:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2.5px var(--acc);text-shadow:none;filter:drop-shadow(0 0 18px rgba(200,243,29,.35))}
+.hero p{max-width:560px;color:#e9e9e1;font-size:1.08rem;margin:22px 0 28px;animation:fadeup 1s .45s cubic-bezier(.22,1,.36,1) both}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;animation:fadeup 1s .58s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:46px;animation:fadeup 1s .72s cubic-bezier(.22,1,.36,1) both;perspective:900px}
+.stat{background:rgba(20,20,28,.66);border:1px solid rgba(255,255,255,.1);border-radius:var(--rad);padding:18px;backdrop-filter:blur(10px);transform-style:preserve-3d;transition:border-color .3s;will-change:transform}
+.stat:hover{border-color:rgba(200,243,29,.55)}
+.stat b{font-family:Archivo;font-size:clamp(1.5rem,5vw,2.4rem);font-weight:900;color:var(--acc);display:block;line-height:1;transform:translateZ(34px)}
+.stat small{color:var(--mut);font-size:.82rem;display:block;transform:translateZ(18px)}
+.scrollcue{position:absolute;right:26px;bottom:34px;z-index:3;display:none;flex-direction:column;align-items:center;gap:10px;color:var(--mut);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;writing-mode:vertical-rl}
+.scrollcue i{width:1px;height:56px;background:linear-gradient(var(--acc),transparent);display:block;animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+/* marquee */
+.marquee{position:relative;z-index:2;overflow:clip;border-block:1px solid var(--line);background:rgba(16,16,22,.85);padding:16px 0;transform:rotate(-1.1deg) scale(1.02);margin:-6px 0 6px}
+.mq-track{display:flex;gap:0;width:max-content;animation:mq 26s linear infinite;will-change:transform}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track span{font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:clamp(1.15rem,3.4vw,1.8rem);padding:0 18px;white-space:nowrap;color:var(--txt)}
+.mq-track span b{color:var(--acc);font-weight:900}
+.mq-track span.out{color:transparent;-webkit-text-stroke:1.2px rgba(245,245,242,.55)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:84px 0;position:relative}
+section.alt{background:linear-gradient(180deg,transparent,rgba(16,16,22,.92) 12%,rgba(16,16,22,.92) 88%,transparent)}
+.kicker{color:var(--acc);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:2px;background:var(--acc);display:inline-block}
+h2{font-size:clamp(2.1rem,6.8vw,3.6rem);font-weight:900;line-height:1.0;margin-bottom:14px}
+h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.8px var(--acc)}
+.sub{color:var(--mut);max-width:640px;margin-bottom:38px}
+.grid{display:grid;gap:16px}
+
+/* reveal com profundidade */
+.rv{opacity:0;transform:perspective(1000px) translateY(44px) rotateX(7deg);transform-origin:50% 100%;transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none}
+
+/* cards 3D tilt + glare */
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt .glare{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.20),transparent 46%)}
+.tilt:hover .glare{opacity:1}
+.mods{grid-template-columns:1fr;perspective:1200px}
+.mod{position:relative;border-radius:20px;overflow:hidden;min-height:250px;display:flex;align-items:flex-end;border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.mod img{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover;filter:brightness(.58) saturate(1.05);will-change:transform}
+.mod::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgba(8,8,12,.88));z-index:1}
+.mod .t{position:relative;z-index:3;padding:24px;transform:translateZ(46px)}
+.mod h3{font-size:1.75rem;font-weight:900;text-shadow:0 10px 30px rgba(0,0,0,.6)}
+.mod p{color:#e2e2da;font-size:.94rem;max-width:430px}
+.mod .num{position:absolute;top:14px;left:20px;z-index:3;font-family:Archivo;font-weight:900;font-size:2.6rem;color:transparent;-webkit-text-stroke:1.4px rgba(200,243,29,.75);transform:translateZ(30px)}
+.mod .lvl{position:absolute;top:18px;right:16px;z-index:3;background:rgba(11,11,15,.72);border:1px solid rgba(200,243,29,.4);color:var(--acc);padding:5px 12px;border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;transform:translateZ(40px);backdrop-filter:blur(6px)}
+
+/* planos */
+.plans{grid-template-columns:1fr;align-items:stretch;perspective:1300px}
+.plan{position:relative;background:linear-gradient(165deg,#1b1b25,var(--card) 55%);border:1px solid var(--line);border-radius:24px;padding:32px 26px;display:flex;flex-direction:column;box-shadow:0 24px 50px rgba(0,0,0,.4);overflow:hidden}
+.plan::before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(200,243,29,.13),transparent 55%);opacity:0;transition:opacity .35s;pointer-events:none}
+.plan:hover::before{opacity:1}
+.plan.hot{border-color:rgba(200,243,29,.75);background:linear-gradient(180deg,#20260f,var(--card) 58%);box-shadow:0 30px 70px rgba(200,243,29,.14),0 24px 50px rgba(0,0,0,.45)}
+.plan .badge{position:absolute;top:18px;right:18px;background:var(--acc);color:#10130a;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 13px;border-radius:999px;transform:translateZ(44px);box-shadow:0 10px 24px rgba(200,243,29,.35)}
+.plan h3{font-size:1.15rem;letter-spacing:.1em;transform:translateZ(26px)}
+.price{font-family:Archivo;font-weight:900;font-size:3.1rem;line-height:1;margin:14px 0 4px;transform:translateZ(38px)}
+.price small{font-size:1rem;color:var(--mut);font-family:Inter;font-weight:600}
+.plan .desc{color:var(--mut);transform:translateZ(20px)}
+.plan ul{list-style:none;margin:20px 0 26px;display:grid;gap:10px;color:#dcdce2;font-size:.95rem;transform:translateZ(16px)}
+.plan li::before{content:"✓ ";color:var(--acc);font-weight:800}
+.plan .btn{margin-top:auto;justify-content:center;transform:translateZ(30px)}
+.note{color:var(--mut);font-size:.85rem;margin-top:18px}
+
+/* horários */
+.scroll{overflow-x:auto;border-radius:var(--rad);border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.4)}
+table{width:100%;border-collapse:collapse;background:rgba(23,23,31,.92);font-size:.93rem;min-width:640px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-family:Archivo;text-transform:uppercase;font-size:.78rem;letter-spacing:.1em;color:var(--acc);background:#101016}
+td:first-child{font-weight:800;white-space:nowrap;color:var(--acc)}
+tbody tr{transition:background .25s}
+tbody tr:hover{background:rgba(200,243,29,.06)}
+tr:last-child td{border-bottom:none}
+
+/* professores */
+.coaches{grid-template-columns:1fr 1fr;perspective:1100px}
+.coach{position:relative;background:linear-gradient(165deg,#1b1b25,var(--card) 60%);border:1px solid var(--line);border-radius:20px;padding:28px 20px;text-align:center;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.4)}
+.avatar{width:88px;height:88px;border-radius:50%;margin:0 auto 16px;background:conic-gradient(from 210deg,var(--acc),#5d7a08,var(--acc));display:flex;align-items:center;justify-content:center;font-family:Archivo;font-weight:900;font-size:1.7rem;color:#10130a;transform:translateZ(42px);box-shadow:0 16px 34px rgba(200,243,29,.28),inset 0 -8px 16px rgba(0,0,0,.25)}
+.coach h3{font-size:1.05rem;transform:translateZ(28px)}
+.coach p{color:var(--mut);font-size:.88rem;transform:translateZ(18px)}
+
+/* estrutura */
+.gallery{grid-template-columns:1fr 1fr}
+.gallery figure{border-radius:20px;overflow:hidden;border:1px solid var(--line);position:relative;box-shadow:0 22px 46px rgba(0,0,0,.45)}
+.gallery img{height:118%;width:100%;object-fit:cover;aspect-ratio:4/3.4;will-change:transform;filter:saturate(1.05)}
+.gallery figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,8,12,.55))}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.feat{background:rgba(23,23,31,.9);border:1px solid var(--line);border-radius:14px;padding:16px;font-weight:600;font-size:.94rem;transition:transform .3s,border-color .3s}
+.feat:hover{transform:translateY(-3px);border-color:rgba(200,243,29,.5)}
+.feat span{color:var(--acc);margin-right:8px}
+
+/* depoimentos */
+.quotes{grid-template-columns:1fr;perspective:1100px}
+.quote{position:relative;background:linear-gradient(165deg,#1b1b25,var(--card) 60%);border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.4)}
+.quote::before{content:"“";position:absolute;top:-28px;right:14px;font-family:Archivo;font-size:7rem;font-weight:900;color:rgba(200,243,29,.14);transform:translateZ(10px)}
+.quote .stars{color:var(--acc);letter-spacing:3px;margin-bottom:12px;transform:translateZ(30px)}
+.quote p{color:#e6e6de;transform:translateZ(22px)}
+.quote footer{margin-top:16px;color:var(--mut);font-size:.88rem;transform:translateZ(16px)}
+
+/* FAQ */
+details{background:rgba(23,23,31,.92);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:10px;transition:border-color .3s}
+details[open]{border-color:rgba(200,243,29,.5)}
+summary{font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--acc);font-weight:900;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:10px}
+
+/* localização + final */
+.local{display:grid;gap:16px}
+.map{position:relative;background:radial-gradient(420px 260px at 50% 38%,rgba(200,243,29,.14),transparent 65%),var(--card);border:1px solid var(--line);border-radius:20px;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mut);text-align:center;padding:24px;overflow:hidden}
+.map::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:38px 38px}
+.map .pin{font-size:2.6rem;position:relative;animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.map strong,.map span{position:relative}
+.final{position:relative;overflow:hidden;background:linear-gradient(135deg,#232b0d,#121218 62%);border:1px solid rgba(200,243,29,.35);border-radius:28px;padding:56px 28px;text-align:center;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.final .ghostword2{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:Archivo;font-weight:900;font-size:clamp(5rem,18vw,13rem);color:transparent;-webkit-text-stroke:1.2px rgba(200,243,29,.16);white-space:nowrap;pointer-events:none;will-change:transform}
+.final h2,.final p,.final .btn{position:relative;z-index:2}
+.final p{color:var(--mut);max-width:520px;margin:0 auto 30px}
+footer.site{border-top:1px solid var(--line);padding:38px 0 116px;color:var(--mut);font-size:.88rem;position:relative;z-index:1;background:rgba(11,11,15,.7)}
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;font-weight:800;padding:15px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.5);display:flex;gap:9px;align-items:center;transition:transform .25s}
+.wa:hover{transform:translateY(-3px) scale(1.03)}
+.wa::after{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid rgba(37,211,102,.7);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.22);opacity:0}}
+
+@media(min-width:820px){
+.links{display:flex}
+.mods{grid-template-columns:1fr 1fr}
+.plans{grid-template-columns:repeat(3,1fr)}
+.plan.hot.rv.on{transform:translateY(-14px)}
+.coaches{grid-template-columns:repeat(4,1fr)}
+.gallery{grid-template-columns:repeat(3,1fr)}
+.feats{grid-template-columns:repeat(4,1fr)}
+.quotes{grid-template-columns:repeat(3,1fr)}
+.local{grid-template-columns:1fr 1.2fr}
+.stats{max-width:660px}
+.scrollcue{display:flex}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html{scroll-behavior:auto}
+.rv{opacity:1;transform:none}
+.hero h1 .line>span{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bgfx" data-plx="0.06"></div>
+<div class="bggrid" data-plx="0.12"></div>
+<header id="hdr"><div class="wrap nav">
+<a class="logo" href="#">FORJA<span>.</span></a>
+<nav class="links"><a href="#modalidades">Modalidades</a><a href="#planos">Planos</a><a href="#horarios">Horários</a><a href="#professores">Professores</a><a href="#estrutura">Estrutura</a></nav>
+<a class="btn sm" href="https://wa.me/5519900000000?text=Ol%C3%A1!%20Quero%20agendar%20minha%20aula%20experimental%20gr%C3%A1tis%20na%20FORJA.">Aula grátis</a>
+</div><div class="progress" id="prog"></div></header>
+
+<main>
+<div class="hero" id="hero">
+<div class="ph" id="heroPh"><img src="__HERO__" alt="Área de musculação da academia"></div>
+<div class="gridfx" id="heroGrid"></div>
+<div class="ghostword" id="ghost">FORJA</div>
+<div class="orb o1" data-orb="26"></div>
+<div class="orb o2" data-orb="-34"></div>
+<div class="shade"></div>
+<div class="wrap in" id="heroIn">
+<span class="tag">Aula experimental grátis</span>
+<h1><span class="line"><span>Seu corpo</span></span><span class="line"><span>se <em>forja</em></span></span><span class="line"><span>aqui.</span></span></h1>
+<p>Musculação, funcional, bike e lutas no centro de Iracemápolis — com professores acompanhando seu treino de verdade, do primeiro dia ao resultado.</p>
+<div class="ctas">
+<a class="btn" href="https://wa.me/5519900000000?text=Ol%C3%A1!%20Quero%20agendar%20minha%20aula%20experimental%20gr%C3%A1tis%20na%20FORJA.">Agendar aula grátis</a>
+<a class="btn ghost" href="#planos">Ver planos</a>
+</div>
+<div class="stats">
+<div class="stat tilt" data-tilt="7"><b data-count="900" data-prefix="+">+0</b><small>alunos treinando</small></div>
+<div class="stat tilt" data-tilt="7"><b data-count="14">0</b><small>professores na equipe</small></div>
+<div class="stat tilt" data-tilt="7"><b>5h–23h</b><small>seg a sex, sem fechar no almoço</small></div>
+</div>
+</div>
+<div class="scrollcue">Role<i></i></div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq">
+<span>Musculação <b>✦</b></span><span class="out">Funcional ✦</span><span>Bike Indoor <b>✦</b></span><span class="out">Muay Thai ✦</span><span>Jiu-Jítsu <b>✦</b></span><span class="out">Aula grátis ✦</span>
+</div></div>
+
+<section id="modalidades"><div class="wrap">
+<p class="kicker rv">Modalidades</p>
+<h2 class="rv">Treine do <em>seu jeito</em></h2>
+<p class="sub rv">Quatro frentes, um só plano. Você mistura as aulas na semana conforme seu objetivo — sem pagar nada a mais por isso.</p>
+<div class="grid mods">
+<article class="mod tilt rv" data-tilt="6"><img data-plximg src="__T1__" alt="Treino de musculação"><span class="num">01</span><span class="lvl">Todos os níveis</span><div class="t"><h3>Musculação</h3><p>Equipamentos novos, área de peso livre completa e ficha montada pelo professor, revisada a cada 60 dias.</p></div><i class="glare"></i></article>
+<article class="mod tilt rv" data-tilt="6"><img data-plximg src="__T2__" alt="Aula de funcional"><span class="num">02</span><span class="lvl">Alta intensidade</span><div class="t"><h3>Funcional</h3><p>Aulas em grupo de 45 minutos para queimar, ganhar fôlego e sair da rotina — turmas de manhã e à noite.</p></div><i class="glare"></i></article>
+<article class="mod tilt rv" data-tilt="6"><img data-plximg src="__T3__" alt="Aula de bike indoor"><span class="num">03</span><span class="lvl">Baixo impacto</span><div class="t"><h3>Bike Indoor</h3><p>Pedal com música e professor puxando o ritmo. Ótimo para emagrecer sem forçar os joelhos.</p></div><i class="glare"></i></article>
+<article class="mod tilt rv" data-tilt="6"><img data-plximg src="__LUTAS__" alt="Treino de muay thai com luvas"><span class="num">04</span><span class="lvl">Defesa pessoal</span><div class="t"><h3>Lutas</h3><p>Muay thai e jiu-jítsu com turmas separadas por nível, do iniciante ao competidor.</p></div><i class="glare"></i></article>
+</div></div></section>
+
+<section id="planos" class="alt"><div class="wrap">
+<p class="kicker rv">Planos</p>
+<h2 class="rv">Preço claro, <em>sem pegadinha</em></h2>
+<p class="sub rv">Sem taxa de matrícula escondida e sem fidelidade no mensal. Cancele quando quiser, direto no WhatsApp.</p>
+<div class="grid plans">
+<article class="plan tilt rv" data-tilt="5"><h3>Mensal</h3><div class="price">R$ 119<small>,90/mês</small></div><p class="desc">Para começar sem compromisso</p>
+<ul><li>Musculação + todas as aulas</li><li>Ficha de treino com professor</li><li>Sem fidelidade</li><li>Pix, cartão ou dinheiro</li></ul>
+<a class="btn ghost" href="https://wa.me/5519900000000?text=Ol%C3%A1!%20Quero%20o%20plano%20Mensal%20da%20FORJA.">Quero o Mensal</a><i class="glare"></i></article>
+<article class="plan hot tilt rv" data-tilt="5"><span class="badge">Mais escolhido</span><h3>Trimestral</h3><div class="price">R$ 99<small>,90/mês</small></div><p class="desc">3 meses para criar o hábito</p>
+<ul><li>Musculação + todas as aulas</li><li>Avaliação física a cada 45 dias</li><li>1 convidado por mês</li><li>Pause até 15 dias (férias)</li></ul>
+<a class="btn" href="https://wa.me/5519900000000?text=Ol%C3%A1!%20Quero%20o%20plano%20Trimestral%20da%20FORJA.">Quero o Trimestral</a><i class="glare"></i></article>
+<article class="plan tilt rv" data-tilt="5"><h3>Anual</h3><div class="price">R$ 89<small>,90/mês</small></div><p class="desc">O menor preço, o ano todo</p>
+<ul><li>Musculação + todas as aulas</li><li>Avaliação física a cada 45 dias</li><li>2 convidados por mês</li><li>Pause até 30 dias</li><li>Camiseta FORJA de presente</li></ul>
+<a class="btn ghost" href="https://wa.me/5519900000000?text=Ol%C3%A1!%20Quero%20o%20plano%20Anual%20da%20FORJA.">Quero o Anual</a><i class="glare"></i></article>
+</div>
+<p class="note rv">Valores de exemplo. Aceitamos Wellhub e TotalPass nos planos parceiros — pergunte no WhatsApp.</p>
+</div></section>
+
+<section id="horarios"><div class="wrap">
+<p class="kicker rv">Grade de aulas</p>
+<h2 class="rv">Horários da <em>semana</em></h2>
+<p class="sub rv">Musculação livre das 5h às 23h (seg–sex), sábado das 8h às 14h. Aulas em grupo:</p>
+<div class="scroll rv"><table>
+<thead><tr><th>Horário</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th></tr></thead>
+<tbody>
+<tr><td>06h00</td><td>Funcional</td><td>Bike</td><td>Funcional</td><td>Bike</td><td>Funcional</td><td>—</td></tr>
+<tr><td>07h00</td><td>Bike</td><td>Funcional</td><td>Bike</td><td>Funcional</td><td>Bike</td><td>Funcional 9h</td></tr>
+<tr><td>12h15</td><td>Funcional</td><td>—</td><td>Funcional</td><td>—</td><td>Funcional</td><td>—</td></tr>
+<tr><td>18h30</td><td>Muay thai</td><td>Jiu-jítsu</td><td>Muay thai</td><td>Jiu-jítsu</td><td>Muay thai</td><td>—</td></tr>
+<tr><td>19h30</td><td>Funcional</td><td>Bike</td><td>Funcional</td><td>Bike</td><td>Funcional</td><td>—</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="professores" class="alt"><div class="wrap">
+<p class="kicker rv">Equipe</p>
+<h2 class="rv">Quem vai te <em>acompanhar</em></h2>
+<p class="sub rv">Professor no salão o tempo todo — nada de treinar perdido olhando para o aparelho.</p>
+<div class="grid coaches">
+<div class="coach tilt rv" data-tilt="8"><div class="avatar">RM</div><h3>Rafael Mendes</h3><p>Musculação · CREF 000000-G/SP<br>12 anos de experiência</p><i class="glare"></i></div>
+<div class="coach tilt rv" data-tilt="8"><div class="avatar">JS</div><h3>Juliana Santos</h3><p>Funcional e bike<br>Especialista em emagrecimento</p><i class="glare"></i></div>
+<div class="coach tilt rv" data-tilt="8"><div class="avatar">CA</div><h3>Carlos Almeida</h3><p>Muay thai<br>Faixa preta, ex-competidor</p><i class="glare"></i></div>
+<div class="coach tilt rv" data-tilt="8"><div class="avatar">BL</div><h3>Beatriz Lima</h3><p>Jiu-jítsu e mobilidade<br>Turmas femininas e kids</p><i class="glare"></i></div>
+</div></div></section>
+
+<section id="estrutura"><div class="wrap">
+<p class="kicker rv">Estrutura</p>
+<h2 class="rv">Espaço de <em>verdade</em></h2>
+<p class="sub rv"><span data-count="1200">0</span> m² climatizados no centro da cidade, com estacionamento próprio.</p>
+<div class="grid gallery">
+<figure class="rv"><img data-plximg src="__T1__" alt="Área de peso livre"></figure>
+<figure class="rv"><img data-plximg src="__T2__" alt="Sala de aulas em grupo"></figure>
+<figure class="rv"><img data-plximg src="__T3__" alt="Sala de bike indoor"></figure>
+</div>
+<div class="feats">
+<div class="feat rv"><span>✓</span>Ar-condicionado</div>
+<div class="feat rv"><span>✓</span>Vestiários com chuveiro</div>
+<div class="feat rv"><span>✓</span>Estacionamento próprio</div>
+<div class="feat rv"><span>✓</span>Área kids aos sábados</div>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<p class="kicker rv">Quem treina aqui</p>
+<h2 class="rv">Resultado de <em>gente real</em></h2>
+<div class="grid quotes">
+<article class="quote tilt rv" data-tilt="5"><div class="stars">★★★★★</div><p>"Entrei sem nunca ter pisado numa academia. Em 6 meses perdi 11 kg e hoje não consigo ficar sem treinar."</p><footer>Aluna da FORJA · treina há 1 ano</footer><i class="glare"></i></article>
+<article class="quote tilt rv" data-tilt="5"><div class="stars">★★★★★</div><p>"O diferencial é o professor em cima: corrige, monta a ficha e cobra quando você some. Isso muda tudo."</p><footer>Aluno da FORJA · treina há 2 anos</footer><i class="glare"></i></article>
+<article class="quote tilt rv" data-tilt="5"><div class="stars">★★★★★</div><p>"Treino às 6h antes do trabalho, nunca peguei aparelho ocupado. Estrutura nova e preço justo."</p><footer>Aluno da FORJA · treina há 8 meses</footer><i class="glare"></i></article>
+</div></div></section>
+
+<section><div class="wrap">
+<p class="kicker rv">Dúvidas</p>
+<h2 class="rv">Perguntas <em>frequentes</em></h2>
+<details class="rv"><summary>Posso treinar um dia antes de matricular?</summary><p>Pode — a primeira aula é grátis, em qualquer modalidade. É só agendar pelo WhatsApp e trazer roupa de treino e garrafa de água.</p></details>
+<details class="rv"><summary>Preciso de atestado médico?</summary><p>Para a aula experimental, não. Na matrícula fazemos uma avaliação física simples aqui mesmo, sem custo nos planos trimestral e anual.</p></details>
+<details class="rv"><summary>Posso pausar o plano nas férias?</summary><p>Nos planos trimestral e anual, sim: 15 e 30 dias de pausa, respectivamente, avisando pelo WhatsApp.</p></details>
+<details class="rv"><summary>Vocês aceitam Wellhub ou TotalPass?</summary><p>Aceitamos os dois nos planos parceiros. Chame no WhatsApp que confirmamos o seu plano na hora.</p></details>
+<details class="rv"><summary>Qual a idade mínima?</summary><p>A partir de 14 anos na musculação, com autorização dos responsáveis. Turmas kids de lutas a partir de 6 anos.</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="grid local">
+<div class="rv">
+<p class="kicker">Onde estamos</p>
+<h2>No centro de <em>Iracemápolis</em></h2>
+<p class="sub" style="margin-bottom:18px">Rua Exemplo, 123 — Centro, Iracemápolis/SP<br>Seg–sex 5h–23h · Sáb 8h–14h · Dom fechado<br>WhatsApp: (19) 90000-0000</p>
+<a class="btn" href="https://wa.me/5519900000000?text=Ol%C3%A1!%20Quero%20agendar%20minha%20aula%20experimental%20gr%C3%A1tis%20na%20FORJA.">Chamar no WhatsApp</a>
+</div>
+<div class="map rv"><div class="pin">📍</div><strong>FORJA Academia</strong><span>Mapa interativo entra aqui na versão real</span></div>
+</div>
+<div class="final rv" style="margin-top:56px">
+<div class="ghostword2" data-plx="0.10">FORJA</div>
+<h2>Primeira aula por <em>nossa conta</em></h2>
+<p>Sem compromisso e sem cartão. Venha conhecer a estrutura, treinar com a equipe e decidir depois.</p>
+<a class="btn" href="https://wa.me/5519900000000?text=Ol%C3%A1!%20Quero%20agendar%20minha%20aula%20experimental%20gr%C3%A1tis%20na%20FORJA.">Agendar minha aula grátis</a>
+</div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><strong style="color:var(--txt)">FORJA Academia</strong> — site de exemplo criado para demonstração de portfólio. Nome, preços, professores e depoimentos são fictícios.</p>
+<p style="margin-top:8px">Quer um site assim para a sua academia? Fale com a DomingosTech.</p>
+</div><p style="text-align:center;font-size:13px;margin:18px 0 0"><a href="privacidade.html" style="color:inherit;opacity:.75">Política de privacidade</a></p>
+</footer>
+
+<a class="wa" href="https://wa.me/5519900000000?text=Ol%C3%A1!%20Quero%20agendar%20minha%20aula%20experimental%20gr%C3%A1tis%20na%20FORJA.">💬 WhatsApp</a>
+<script>
+(function(){
+"use strict";
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine=matchMedia("(pointer: fine)").matches;
+
+/* marquee: duplica para loop perfeito */
+var mq=document.getElementById("mq");mq.innerHTML+=mq.innerHTML;
+
+/* reveal com stagger por grupo */
+var groups={};
+document.querySelectorAll(".rv").forEach(function(el){
+  var p=el.parentElement,k=p.className+p.children.length;
+  groups[k]=(groups[k]||0)+1;
+  el.style.setProperty("--d",Math.min((groups[k]-1)*0.09,0.45)+"s");
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}
+})},{threshold:.1,rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+
+/* contadores */
+function count(el){
+  var end=+el.dataset.count,pre=el.dataset.prefix||"",t0=null;
+  if(reduced){el.textContent=pre+end.toLocaleString("pt-BR");return}
+  function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1500,1);
+    var e=1-Math.pow(1-p,4);
+    el.textContent=pre+Math.round(end*e).toLocaleString("pt-BR");
+    if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){count(e.target);cio.unobserve(e.target)}
+})},{threshold:.4});
+document.querySelectorAll("[data-count]").forEach(function(el){cio.observe(el)});
+
+/* tilt 3D + glare (mouse; toque só pressiona) */
+if(!reduced&&fine){
+  document.querySelectorAll("[data-tilt]").forEach(function(card){
+    var max=+card.dataset.tilt||6,raf=null;
+    card.addEventListener("pointermove",function(ev){
+      var r=card.getBoundingClientRect();
+      var x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+      if(raf)cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(function(){
+        card.style.transition="transform .12s ease-out";
+        var lift=card.classList.contains("hot")&&innerWidth>=820?-14:0;
+        card.style.transform="perspective(1000px) translateY("+lift+"px) rotateX("+((0.5-y)*max).toFixed(2)+"deg) rotateY("+((x-0.5)*max).toFixed(2)+"deg) scale(1.015)";
+        card.style.setProperty("--mx",(x*100)+"%");
+        card.style.setProperty("--my",(y*100)+"%");
+      });
+    });
+    card.addEventListener("pointerleave",function(){
+      if(raf)cancelAnimationFrame(raf);
+      card.style.transition="transform .65s cubic-bezier(.22,1,.36,1)";
+      card.style.transform="";
+    });
+  });
+}
+
+/* parallax: um único rAF com lerp */
+var hdr=document.getElementById("hdr"),prog=document.getElementById("prog");
+var hero=document.getElementById("hero"),ph=document.getElementById("heroPh"),
+    ghost=document.getElementById("ghost"),grid=document.getElementById("heroGrid"),
+    heroIn=document.getElementById("heroIn");
+var orbs=[].slice.call(document.querySelectorAll("[data-orb]"));
+var plx=[].slice.call(document.querySelectorAll("[data-plx]"));
+var plxImgs=[].slice.call(document.querySelectorAll("[data-plximg]"));
+var mx=0,my=0,tmx=0,tmy=0,cur=scrollY;
+
+if(!reduced&&fine){
+  addEventListener("pointermove",function(ev){
+    tmx=(ev.clientX/innerWidth-0.5)*2;
+    tmy=(ev.clientY/innerHeight-0.5)*2;
+  },{passive:true});
+}
+/* giroscópio: só se o aparelho entregar sem pedir permissão */
+if(!reduced&&"DeviceOrientationEvent" in window&&typeof DeviceOrientationEvent.requestPermission!=="function"){
+  addEventListener("deviceorientation",function(ev){
+    if(ev.gamma===null)return;
+    tmx=Math.max(-1,Math.min(1,ev.gamma/28));
+    tmy=Math.max(-1,Math.min(1,((ev.beta||45)-45)/32));
+  },{passive:true});
+}
+
+function frame(){
+  cur+=(scrollY-cur)*0.09;
+  mx+=(tmx-mx)*0.055;my+=(tmy-my)*0.055;
+  var vh=innerHeight;
+  hdr.classList.toggle("scrolled",scrollY>40);
+  var max=document.documentElement.scrollHeight-vh;
+  prog.style.transform="scaleX("+(max>0?scrollY/max:0)+")";
+  if(!reduced){
+    var hp=Math.max(0,Math.min(1,cur/Math.max(hero.offsetHeight,1)));
+    ph.style.transform="translate3d("+(mx*-16)+"px,"+(cur*0.34+my*-10)+"px,0)";
+    ghost.style.transform="translateX(calc(-50% + "+(mx*34-cur*0.16)+"px)) translateY("+(cur*0.52+my*16)+"px)";
+    grid.style.transform="translate3d("+(mx*22)+"px,"+(cur*0.2+my*12)+"px,0)";
+    heroIn.style.transform="translate3d("+(mx*8)+"px,"+(cur*-0.1+my*6)+"px,0)";
+    heroIn.style.opacity=String(1-hp*0.85);
+    orbs.forEach(function(o){
+      var d=+o.dataset.orb;
+      o.style.transform="translate3d("+(mx*d)+"px,"+(cur*0.24+my*d*0.7)+"px,0)";
+    });
+    plx.forEach(function(el){
+      var r=el.parentElement.getBoundingClientRect();
+      if(r.bottom<-80||r.top>vh+80)return;
+      var off=Math.max(-130,Math.min(130,(r.top+r.height/2-vh/2)*-(+el.dataset.plx)));
+      var base=el.classList.contains("ghostword2")?"translate(-50%,-50%) ":"";
+      el.style.transform=base+"translate3d(0,"+off.toFixed(1)+"px,0)";
+    });
+    plxImgs.forEach(function(img){
+      var r=img.parentElement.getBoundingClientRect();
+      if(r.bottom<0||r.top>vh)return;
+      var p=(r.top+r.height/2-vh/2)/vh;
+      img.style.transform="translate3d(0,"+(p*-26).toFixed(1)+"px,0) scale(1.06)";
+    });
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
